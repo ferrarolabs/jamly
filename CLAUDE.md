@@ -76,6 +76,7 @@ npm run typecheck   # tsc --noEmit
 npm run lint
 npm run format:check   # prettier --check; `npm run format` fixes
 npm test
+npm run as-user -- <spec under e2e/>   # web app, signed in as the test account (ADR-0009)
 ```
 
 ## Working as an agent
@@ -104,7 +105,8 @@ scripts/probe/push-to-protected-branches.json` (from an agent-kit checkout).
 - **Never touch the live Supabase project.** No `supabase db push`, `config push`,
   `link`, or anything else that writes to the cloud. Write the migration file under
   `supabase/migrations/` and say in the PR that it needs applying; Elia applies it.
-  The cloud session has no Supabase credentials, by design.
+  The cloud session holds only the publishable key and a test account, to run the app
+  as a user (`npm run as-user`, D61); no secret key, no CLI token.
 - **No EAS builds or submissions.** Those are Elia's, from his machine.
 - **Recover before you stop.** When something fails, read the real error, try the
   alternatives (another tool, endpoint or source) and fix what's reversible. Set

@@ -146,16 +146,17 @@
 
 New ideas land here first. Assess them later, in batch, not in the moment.
 
-| Idea                                                     | Noted      |
-| -------------------------------------------------------- | ---------- |
-| Rehearsal room booking / finding                         | 2026-09-01 |
-| Setlist suggestions based on gig length and energy curve | 2026-09-01 |
-| Merch and inventory tracking                             | 2026-09-01 |
-| Guest musician / dep marketplace                         | 2026-09-01 |
-| Integration with Spotify for reference tracks            | 2026-09-01 |
-| Band public page / EPK                                   | 2026-09-01 |
-| Rehearsal recording with automatic song splitting        | 2026-09-01 |
-| Setlist analytics — which songs get played most          | 2026-09-01 |
+| Idea                                                                                                       | Noted      |
+| ---------------------------------------------------------------------------------------------------------- | ---------- |
+| Rehearsal room booking / finding                                                                           | 2026-09-01 |
+| Setlist suggestions based on gig length and energy curve                                                   | 2026-09-01 |
+| Merch and inventory tracking                                                                               | 2026-09-01 |
+| Guest musician / dep marketplace                                                                           | 2026-09-01 |
+| Integration with Spotify for reference tracks                                                              | 2026-09-01 |
+| Band public page / EPK                                                                                     | 2026-09-01 |
+| Rehearsal recording with automatic song splitting                                                          | 2026-09-01 |
+| Setlist analytics — which songs get played most                                                            | 2026-09-01 |
+| Wide screens: cap BandHome's content width (cards stretch to 3840 px on a TV, seen in the first user pass) | 2026-11-29 |
 
 ---
 

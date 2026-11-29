@@ -46,15 +46,16 @@
 
 ## Tooling
 
-| Choice                                                       | Why                                                                                               |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| **ESLint** + `eslint-config-expo`                            | Catches the boring mistakes                                                                       |
-| **Prettier**                                                 | Formatting is not worth a decision                                                                |
-| **Jest** (`jest-expo` preset) + React Native Testing Library | Standard for RN; component tests where they earn their keep                                       |
-| **babel-preset-expo**                                        | Required explicitly as a devDependency for the Jest transform — it is not resolvable transitively |
-| **Maestro**                                                  | E2E on real device flows, simple YAML                                                             |
-| **GitHub Actions**                                           | Typecheck + lint + test on every PR                                                               |
-| **EAS Build / EAS Update**                                   | Cloud builds without local Xcode/Android SDK pain; OTA updates for JS-only fixes                  |
+| Choice                                                       | Why                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **ESLint** + `eslint-config-expo`                            | Catches the boring mistakes                                                                                                                                                                                                          |
+| **Prettier**                                                 | Formatting is not worth a decision                                                                                                                                                                                                   |
+| **Jest** (`jest-expo` preset) + React Native Testing Library | Standard for RN; component tests where they earn their keep                                                                                                                                                                          |
+| **babel-preset-expo**                                        | Required explicitly as a devDependency for the Jest transform — it is not resolvable transitively                                                                                                                                    |
+| **Maestro**                                                  | Native E2E on real device flows, simple YAML. _Planned: not installed until native agent runs ([agent-kit #94](https://github.com/ferrarolabs/agent-kit/issues/94))_                                                                 |
+| **@playwright/test** (`1.63.0`, exact)                       | Agent user passes on the web build: `npm run as-user` signs in as the test account and drives a spec at any viewport. Pinned to the browser build the cloud session ships ([ADR-0009](adr/0009-playwright-for-agent-user-passes.md)) |
+| **GitHub Actions**                                           | Typecheck + lint + test on every PR                                                                                                                                                                                                  |
+| **EAS Build / EAS Update**                                   | Cloud builds without local Xcode/Android SDK pain; OTA updates for JS-only fixes                                                                                                                                                     |
 
 ## Accounts & costs
 

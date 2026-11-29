@@ -32,6 +32,8 @@ jamly/
 │   ├── theme/                design tokens: colors, spacing, typography
 │   └── types/                shared domain types (mirror 13-domain-model)
 │
+├── e2e/                      user passes on the web build (ADR-0009); e2e/tmp/ is throwaway, never committed
+├── scripts/                  Node scripts run outside the app (as-user.js)
 ├── supabase/migrations/      versioned SQL — the schema's source of truth
 ├── docs/                     this documentation
 ├── assets/

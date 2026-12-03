@@ -70,8 +70,12 @@ for what only Elia can fix.
 
      ```bash
      claude -p --agent use-as-user-pass --permission-mode acceptEdits \
-       --allowedTools "Bash(npm run as-user *)" < "$OUT" > <scratchpad>/pass-<n>.md
+       --allowedTools "Bash(npm run as-user *)" --output-format json \
+       < "$OUT" > <scratchpad>/pass-<n>.json
      ```
+
+     The report is the JSON's `result`; `duration_ms`, `total_cost_usd` and `usage`
+     are the run's cost (step 8).
 
    Every run, a re-run included, is a fresh pass agent. Keep the prompt file: it is
    the proof of what the pass agent was given.

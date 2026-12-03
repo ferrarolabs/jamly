@@ -139,6 +139,13 @@ describe('Bash', () => {
     'npm run as-user -- e2e/tmp/run1 e2e/tmp/run2',
   ])('denies %j', (command) => denied(call('Bash', { command })));
 
+  it('denies a run in the background', () => {
+    writeSpec('run1', CLEAN_SPEC);
+    denied(
+      call('Bash', { command: 'npm run as-user -- e2e/tmp/run1', run_in_background: true }),
+    );
+  });
+
   it('denies a run folder that does not exist', () =>
     denied(call('Bash', { command: 'npm run as-user -- e2e/tmp/nope' })));
 

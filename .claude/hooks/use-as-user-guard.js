@@ -179,6 +179,8 @@ function decide(event, root) {
     case 'Grep':
       return checkSearch(input, root, tool);
     case 'Bash':
+      // One run at a time: two runs share port 8081 and the test account's data.
+      if (input.run_in_background) return deny('runs go in the foreground, one at a time');
       return typeof input.command === 'string'
         ? checkRun(input.command.trim(), root)
         : deny('Bash: no command');

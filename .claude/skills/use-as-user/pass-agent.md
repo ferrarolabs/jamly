@@ -23,7 +23,8 @@ of this; the rest is yours to keep.
 - **Edge cases**, from this fixed list, ids as given. Drop one only with a one-line
   reason (for example: no text input on this screen).
   `E-empty` (an empty state), `E-long-text` (very long text), `E-double-tap`,
-  `E-back` (going back mid-flow), `E-offline`, `E-server-error`.
+  `E-back` (going back mid-flow), `E-offline`, `E-server-error`, `E-real-text`
+  (what a real user types: several words, an accent, mixed case, spaces around it).
 - **Layout**, id `L-<viewport>`, one per viewport other than `phone`.
 
 ## Where
@@ -48,6 +49,11 @@ of this; the rest is yours to keep.
 - Data you create is named with `uniqueName('<what>')` and never deleted. At most 3
   new bands per run. Reuse a band you find unless the case is about creating one.
   List every name you created.
+- **Type like a user.** Wherever you enter text, in any case, use real values, not
+  one placeholder word: `steel guitar`, `Café Noir`, `Vox`. Then check that what
+  appears after saving is exactly what you meant to enter, word for word.
+- **Never leave a case `not run` for want of data** you can create within the cap: a
+  second band for a "per band" case, for example.
 - If a spec fails because you wrote it wrong, fix the spec and run again. Only what
   the app does is a finding.
 
@@ -61,9 +67,15 @@ of this; the rest is yours to keep.
 
 ## Verdicts
 
-- **bug**: it breaks what the issue describes.
+- **bug**: it breaks what the issue describes. That includes layout: at any
+  viewport, a control or text that overlaps, is clipped or is hidden so that a user
+  can't read it or use it breaks the requirement that control serves.
 - **question**: the issue doesn't settle it.
-- **note**: looks off, but nothing in the issue is broken.
+- **note**: looks off, but nothing in the issue is broken, and the user can still
+  read and use everything.
+
+One finding per problem. Two problems seen in the same place are two findings, each
+with its own verdict; never fold one into another.
 
 ## Output
 

@@ -119,6 +119,7 @@ A piece of work is done when:
 - [ ] It works on **iOS and Android** — not one and "probably the other"
 - [ ] Types pass, lint passes, formatting passes, existing tests pass
 - [ ] New logic has a test where a test is meaningful
+- [ ] It has been used as a user ([`use-as-user`](../../.claude/skills/use-as-user/SKILL.md) skill), or the pass was skipped with a reason _(the building agent)_
 - [ ] It works **offline** if it's a read path
 - [ ] It respects the theme tokens and is legible in the dark
 - [ ] Any decision made along the way is written down ([41-decision-log](../process/41-decision-log.md)) or is an [ADR](adr/README.md)

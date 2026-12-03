@@ -79,6 +79,15 @@
     ],
     "PreToolUse": [
       {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/use-as-user-guard.js\""
+          }
+        ]
+      },
+      {
         "matcher": "Bash",
         "hooks": [
           {

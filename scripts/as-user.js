@@ -28,6 +28,37 @@ const REQUIRED = [
   'JAMLY_TEST_EMAIL',
   'JAMLY_TEST_PASSWORD',
 ];
+/**
+ * All the run passes on besides REQUIRED: where to find node and the browser,
+ * and how to reach the network from a cloud session (its proxy and CA, which
+ * hold no secret). A spec is plain Node, so anything in its environment is in
+ * reach of whoever wrote it: the user pass's specs are written by an agent
+ * (use-as-user skill), so the session's tokens (GitHub, cloud) stay out.
+ */
+const PASSED_ON = [
+  'PATH',
+  'HOME',
+  'TMPDIR',
+  'TERM',
+  'PLAYWRIGHT_BROWSERS_PATH',
+  'HTTPS_PROXY',
+  'https_proxy',
+  'NO_PROXY',
+  'no_proxy',
+  'NODE_EXTRA_CA_CERTS',
+  'SSL_CERT_FILE',
+];
+
+/** The child's environment: REQUIRED, PASSED_ON and the run's own two values. */
+function childEnv(env, port, startedAt) {
+  const out = {};
+  for (const name of [...REQUIRED, ...PASSED_ON]) {
+    if (env[name] !== undefined) out[name] = env[name];
+  }
+  out.JAMLY_AS_USER_PORT = String(port);
+  out.JAMLY_AS_USER_STARTED_AT = String(startedAt);
+  return out;
+}
 
 function stop(message) {
   console.error(`as-user: ${message}`);
@@ -121,11 +152,7 @@ async function main() {
     {
       cwd: ROOT,
       stdio: 'inherit',
-      env: {
-        ...process.env,
-        JAMLY_AS_USER_PORT: String(PORT),
-        JAMLY_AS_USER_STARTED_AT: String(startedAt),
-      },
+      env: childEnv(process.env, PORT, startedAt),
     },
   );
 
@@ -152,4 +179,6 @@ async function main() {
   });
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { childEnv, REQUIRED, PASSED_ON };

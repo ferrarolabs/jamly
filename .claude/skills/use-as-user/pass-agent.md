@@ -17,7 +17,8 @@ of this; the rest is yours to keep.
 
 ## Cases
 
-- **One per requirement**, id `R<n>` as the issue numbers them (`R1`, `R2`, …). A
+- **One per requirement**, id `R<n>` as the issue numbers them (`R1`, `R2`, …). An
+  issue with unnumbered acceptance criteria: `R1` is the first bullet, and so on. A
   requirement with several situations is still one case; say which you covered.
 - **Edge cases**, from this fixed list, ids as given. Drop one only with a one-line
   reason (for example: no text input on this screen).

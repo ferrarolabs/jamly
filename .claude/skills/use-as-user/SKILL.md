@@ -93,7 +93,10 @@ The output starts with a status line.
 
 - `aborted: …`: the tool failed, not the app. Recover as in step 2, then run again.
   An aborted run never counts as a pass, and its `not run` cases are still to do.
-- `completed`: decide each finding (step 5).
+- `completed`: first check the cases. A case marked `ok` that names no shot it read,
+  or whose spec the report says failed or didn't run, is **not run**, whatever it
+  says. Run those cases again, in a re-run that names them; they are not a pass
+  until then. Then decide each finding (step 5).
 
 ## 5. Decide each finding
 

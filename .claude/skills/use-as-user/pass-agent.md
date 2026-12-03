@@ -33,6 +33,12 @@ of this; the rest is yours to keep.
 - One layout spec visits each screen the change touches at the other five viewports
   in `e2e/viewports.json`, for layout, wrapping and what fits. Skip a viewport that
   makes no sense for the change, with the reason.
+- The layout spec doesn't rely on your eyes alone. For each screen, first list on
+  `phone` every button, text field and heading a user needs there. Then, at each
+  other viewport, assert each one is still there and usable:
+  `await expect(control).toBeVisible()` and `await expect(control).toBeInViewport()`,
+  scrolling into view first where the screen scrolls. A failed assertion is a
+  finding, not a spec to rewrite.
 
 ## How
 
@@ -62,7 +68,7 @@ of this; the rest is yours to keep.
 - `await shot(page, '<case>-<viewport>-<screen>')` once per distinct screen per
   viewport you check, and once at each failure. It saves under your run folder.
 - Read every shot you take, with the Read tool: is it clear, readable, does anything
-  look off or confusing? User-level judgement, not a design audit. jamly has one
+  look off or confusing? A case is `ok` only if you read its shot: name the shot. User-level judgement, not a design audit. jamly has one
   theme, dark.
 
 ## Verdicts
@@ -83,8 +89,8 @@ This and nothing else, in this order:
 
 1. **Status**: `completed`, or `aborted: <command>, exit <code>, <last error lines>`
    when the tool failed (the app didn't build, sign-in failed) rather than the app.
-2. **Cases**: one line each: id, result: `ok`, `finding <n>`, `skipped: <reason>`,
-   `blocked by <n>`, or `not run` (aborted runs only).
+2. **Cases**: one line each: id, result: `ok (<shot you read>)`, `finding <n>`,
+   `skipped: <reason>`, `blocked by <n>`, or `not run` (aborted runs only).
 3. **Findings**: one block each: id, case, viewport, steps, expected (quote the issue
    where you can), seen (what is on screen; never raw console or network output),
    verdict.

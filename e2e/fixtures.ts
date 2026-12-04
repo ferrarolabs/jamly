@@ -1,6 +1,11 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import path from 'node:path';
 
+import { TMP_DIR } from './paths';
+import { shotPath } from './shots';
 import { viewport } from './viewports';
+
+export { uniqueName } from './names';
 
 /**
  * What every user-pass spec imports instead of `@playwright/test`.
@@ -10,6 +15,18 @@ import { viewport } from './viewports';
  */
 export const test = base;
 export { expect };
+
+/**
+ * Save what is on screen now, so the pass agent can look at it. A pass spec
+ * imports only from this file (the use-as-user guard), so this is how it
+ * takes a screenshot.
+ */
+export async function shot(page: Page, name: string): Promise<string> {
+  const file = shotPath(TMP_DIR, test.info().file, name);
+  await page.screenshot({ path: file });
+  console.log(`as-user: shot ${path.relative(process.cwd(), file)}`);
+  return file;
+}
 
 /** Resize to a named viewport (viewports.json). The session stays. */
 export async function useViewport(page: Page, name: string): Promise<void> {

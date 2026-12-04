@@ -119,7 +119,11 @@ scripts/probe/push-to-protected-branches.json` (from an agent-kit checkout).
   Post the plan as a comment on the issue before any code, set `Asking` and stop.
   Resume when Elia sets `Ready` again, and do what his last comment says. Every
   change of plan is a new comment. Open the PR only when every "Done when" is met and
-  you've used the result as a user would; no "Elia's steps" in it.
+  you've used the result as a user would; no "Elia's steps" in it. Using it as a user
+  is the **user pass**, the last step before the PR: a separate agent that read only
+  the issue uses the change in the running app, and you fix or ask
+  ([use-as-user skill](.claude/skills/use-as-user/SKILL.md), which also says which
+  changes skip it).
 - **Product questions stop you: ask on the issue, not in a PR.** If the issue doesn't
   settle a product choice (scope, wording, who sees what), or only Elia can unblock
   it, don't guess: comment on the issue with the problem and the one thing Elia must
@@ -142,6 +146,8 @@ each line:
   `npm run typecheck && npm run lint && npm run format:check && npm test` _(you,
   before saying done; CI on the PR)_
 - New logic has a test where a test is meaningful _(you)_
+- Used as a user (the `use-as-user` skill), or skipped with a reason _(you, the
+  building agent)_
 - Decisions written to the decision log or an ADR, contradicted docs updated in the
   same PR _(you write them; Elia checks in review)_
 - Works on iOS **and** Android, read paths work offline, legible in the dark _(Elia, on

@@ -97,6 +97,7 @@ So "seen red once" isn't a claim in a PR: it runs every time.
 - The line "D1 and D2 come after the merge" in issue 215 is prose, not an ID. A separator (`·`, `:`, `—`) after the ID is required, except for a struck `~~D3~~`.
 - The first test of the retry cap passed even with the cap removed, because the deadline refused the wait first. The test now uses a far deadline, and it fails without the cap.
 - Replacing the NFR skeleton in a fixture also hit the FR line, which holds the same text. The fixture now replaces the whole `- **NFR1** · …` line.
+- The first real run, on the next PR after the merge, ended in `startup_failure` with no job. The pin for `actions/download-artifact` named a tag, `v7.0.1`, that doesn't exist, and a SHA that is no ref of that repo. GitHub resolves every `uses:` before it starts a job, so one bad pin stops the whole workflow. The tests read the file but can't reach GitHub. Every pin is now checked against `git ls-remote` of its tag before it is written.
 
 ## Where to look
 

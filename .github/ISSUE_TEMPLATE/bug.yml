@@ -34,9 +34,11 @@ body:
     attributes:
       label: Logs, errors, screenshots
   - type: textarea
-    id: fixed-when
+    id: done-when
     attributes:
-      label: Fixed when
-      description: The check that proves it's fixed. It should become a regression test.
+      label: Done when
+      description: "Replace the skeleton before submitting. The check that proves it's fixed, numbered D1, D2…; it should become a regression test."
+      value: |
+        - **D1** · Given … When … Then … · Verified by: test — …
     validations:
       required: true

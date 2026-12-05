@@ -124,6 +124,13 @@ scripts/probe/push-to-protected-branches.json` (from an agent-kit checkout).
   the issue uses the change in the running app, and you fix or ask
   ([use-as-user skill](.claude/skills/use-as-user/SKILL.md), which also says which
   changes skip it).
+- **The PR proves every ID of its issue.** Its `## Requirements met` table, columns
+  `ID | Evidence | Result`, has one row per ID of the issue (`FR1`, `NFR1`, `R1`, `D1`),
+  `owner` rows first, and the `Requirements` check is green
+  ([D64](docs/process/41-decision-log.md), [agent-kit work flow §2.7](https://github.com/ferrarolabs/agent-kit/blob/main/docs/guides/work-flow.md#27-the-pr)).
+  Result is `pass`, `fail`, or `owner` only for a line that says `Verified by: owner`.
+  The issue body is trusted only once Elia sets `Ready`; never edit it to make the
+  check pass.
 - **Product questions stop you: ask on the issue, not in a PR.** If the issue doesn't
   settle a product choice (scope, wording, who sees what), or only Elia can unblock
   it, don't guess: comment on the issue with the problem and the one thing Elia must

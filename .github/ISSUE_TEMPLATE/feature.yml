@@ -24,15 +24,21 @@ body:
     validations:
       required: true
   - type: textarea
-    id: acceptance
+    id: functional
     attributes:
-      label: Acceptance criteria
-      description: Observable behaviour, one per line. This is what "done" is checked against.
-      placeholder: |
-        - Given … when … then …
-        - …
+      label: Functional requirements
+      description: 'Replace the skeleton before submitting: a line left as written fails the Requirements check. One observable behaviour per line, numbered FR1, FR2…, never renumbered; a dropped line stays as ~~FR3~~ dropped: <reason>. Verified by is test, e2e or owner, then — and how. A check only Elia can make, such as on a real device, is Verified by: owner.'
+      value: |
+        - **FR1** · Given … When … Then … · Verified by: test|e2e|owner — …
     validations:
       required: true
+  - type: textarea
+    id: non-functional
+    attributes:
+      label: Non-functional requirements
+      description: 'Delete this line if there is none. Offline, dark legibility, accessibility, speed: one line each, numbered NFR1, NFR2…, with Verified by as above.'
+      value: |
+        - **NFR1** · Given … When … Then … · Verified by: test|e2e|owner — …
   - type: textarea
     id: out-of-scope
     attributes:
@@ -40,11 +46,6 @@ body:
       description: What this issue must NOT do, even if it looks small.
     validations:
       required: true
-  - type: textarea
-    id: tests
-    attributes:
-      label: Test cases
-      description: The cases that must have a test, including edge cases and failure paths.
   - type: textarea
     id: decisions
     attributes:
@@ -56,7 +57,11 @@ body:
       label: Data changes
       description: New tables or columns, with RLS in mind. The agent writes the migration; Elia applies it.
   - type: textarea
-    id: device-check
+    id: done-when
     attributes:
-      label: What Elia checks on a real device
-      description: iOS + Android, offline read, dark legibility — the parts a cloud session can't verify.
+      label: Done when
+      description: 'What must be true to close the issue, numbered D1, D2…. A line that only Elia can check after the merge ends with Verified by: owner.'
+      value: |
+        - **D1** · …
+    validations:
+      required: true

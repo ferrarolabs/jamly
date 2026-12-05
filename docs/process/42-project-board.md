@@ -55,15 +55,15 @@ One per roadmap milestone ([12-roadmap](../product/12-roadmap.md)), created when
 **Nobody builds it by hand and nobody moves its cards.**
 
 - It is created as a copy of the org template [Agent work](https://github.com/orgs/ferrarolabs/projects/3) with `scripts/projects/build-project.js --from-template` in agent-kit. The template's fields, views and workflows come with it; [`.github/project-extra-views.json`](../../.github/project-extra-views.json) adds jamly's own view on top.
-- **Status is derived, never set by hand.** It is meant to mirror Stage ([Stage ⇄ Status reconciler](https://github.com/ferrarolabs/agent-kit/issues/78)). When they disagree, Stage wins: it is what the agents act on.
+- **Status is kept aligned with Stage, both ways**, by the reconciler every 10 minutes ([Stage ⇄ Status reconciler](https://github.com/ferrarolabs/agent-kit/issues/78)): the most recent change wins, and on a tie Stage wins ([ADR 0024: the board on issue fields](https://github.com/ferrarolabs/agent-kit/blob/main/docs/decisions/0024-the-board-on-issue-fields.md)). These rules take effect once the Project and the reconciler exist (see Not built yet).
 
 ### Status
 
-The template still derives Status from the old labels (`statusFromLabels` in the kit's [`project-template.json`](https://github.com/ferrarolabs/agent-kit/blob/main/scripts/projects/project-template.json)). It is redefined on issue fields by [Define the project template's board](https://github.com/ferrarolabs/agent-kit/issues/140). Until then the board is not used.
+The board's columns are Stage, and no view uses Status. Status stays because a Project can't remove it, and it shows in every issue's sidebar. The built-in workflows: auto-add issues and sub-issues, and _item closed → Done_. _Item added → Status_ is off, because through the reconciler it would overwrite Stage. No auto-archive.
 
 ### Views
 
-The template's views: **Needs me**, **Flow**, **Ready for agents**, **Stalled**, **Milestone**, **Shipped**, sorted by Priority. They are redefined with the board ([agent-kit #140](https://github.com/ferrarolabs/agent-kit/issues/140)).
+Five views, all on issue fields and the issue type: **Needs me**, **Flow**, **Stalled**, **Epics**, **Shipped**. Their filters are in the kit's [board design §4](https://github.com/ferrarolabs/agent-kit/blob/main/docs/project-boards.md#4-the-views). An issue with no Stage shows in a triage group in Needs me.
 
 jamly had one extra view, **Audit inbox** (`is:open label:type:audit`). `type:audit` is dropped: an auditor's proposal is its own type with Stage `Inbox`. The view comes back on issue fields with the board, so [`.github/project-extra-views.json`](../../.github/project-extra-views.json) is empty for now.
 
@@ -74,7 +74,7 @@ jamly had one extra view, **Audit inbox** (`is:open label:type:audit`). `type:au
 Said plainly, so nobody assumes otherwise:
 
 - **The jamly Project doesn't exist right now.** The first one was built before the template and was deleted (ADR 0008). It is recreated as a copy once the template is finalised by hand ([Configure the "Agent work" project template once](https://github.com/ferrarolabs/agent-kit/issues/20), [Create the Jamly and agent-kit projects as copies](https://github.com/ferrarolabs/agent-kit/issues/22)).
-- **The reconciler that mirrors Stage into Status isn't built** ([Stage ⇄ Status reconciler](https://github.com/ferrarolabs/agent-kit/issues/78)). Until it is, only the template's built-in workflows move Status (added, closed, merged).
+- **The reconciler that mirrors Stage into Status isn't built** ([Stage ⇄ Status reconciler](https://github.com/ferrarolabs/agent-kit/issues/78)). Until it is, only the built-in workflow _item closed → Done_ moves Status (_item added → Status_ is off).
 
 Until then, the issue list answers the two questions, filtered on the Stage field:
 

@@ -32,7 +32,7 @@ Stage is an org issue field, single select. It answers one question: whose turn 
 | `In validation` | Agent, when the PR is complete | Code is done. Elia reviews, tries it, checks iOS + Android, offline, dark. |
 | `Done`          | On close                       | Closed.                                                                    |
 
-Agents find `Ready` work with the GitHub MCP `list_issues` and a `field_filters` on Stage. GitHub's search API can't filter on it.
+Agents find `Ready` work and set Stage over REST with `gh api`, with the commands in [kit-rules.md](../../.claude/kit-rules.md), under "Stage is the handshake". GitHub's search API can't filter on it.
 
 **Rules:**
 

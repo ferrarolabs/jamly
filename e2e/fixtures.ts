@@ -5,6 +5,7 @@ import { TMP_DIR } from './paths';
 import { shotPath } from './shots';
 import { viewport } from './viewports';
 
+export { failRequest } from './fail-request';
 export { uniqueName } from './names';
 
 /**
@@ -28,7 +29,7 @@ export async function shot(page: Page, name: string): Promise<string> {
   return file;
 }
 
-/** Resize to a named viewport (viewports.json). The session stays. */
+/** Resize to a named viewport (.claude/use-as-user.json). The session stays. */
 export async function useViewport(page: Page, name: string): Promise<void> {
   const { width, height } = viewport(name);
   await page.setViewportSize({ width, height });

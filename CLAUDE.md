@@ -75,7 +75,7 @@ npm start           # Expo dev server
 npm run typecheck   # tsc --noEmit
 npm run lint
 npm run format:check   # prettier --check; `npm run format` fixes
-npm test
+npm test            # jest, then the kit's own tests (scripts/test-kit.js)
 npm run as-user -- <spec under e2e/>   # web app, signed in as the test account (ADR-0009)
 ```
 
@@ -143,6 +143,18 @@ scripts/probe/push-to-protected-branches.json` (from an agent-kit checkout).
 - **Pick the model by the work, always by full id.** Haiku for atomic, defined work;
   Sonnet for complex but defined work; Opus for coordination and planning. Never an
   alias ([agent-kit model policy](https://github.com/ferrarolabs/agent-kit/blob/main/docs/guides/model-policy.md)).
+
+## Project rules
+
+- **The owner:** EliaFerraro (Elia).
+- **The default branch:** `dev`. Branches only Elia promotes: `dev`, `staging`, `main`; they
+  flow dev → staging → main.
+- **Irreversible commands** you never run: anything that writes to the live Supabase
+  project (`supabase db push`, `db reset`, `config push`, `link`), and EAS builds or
+  submissions. Write the change as a file and say in the PR that it needs applying. They
+  are also denied in `.claude/settings.json`.
+- **Decisions are recorded in `docs/tech/adr/` and the decision log**, not in
+  `docs/decisions/` (see "Recording decisions").
 
 ## Definition of done
 

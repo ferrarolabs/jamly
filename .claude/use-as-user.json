@@ -1,0 +1,30 @@
+{
+  "userFacing": true,
+  "primary": "phone",
+  "viewports": [
+    { "name": "phone", "width": 390, "height": 844 },
+    { "name": "tablet-portrait", "width": 820, "height": 1180 },
+    { "name": "tablet-landscape", "width": 1180, "height": 820 },
+    { "name": "desktop-small", "width": 1366, "height": 768 },
+    { "name": "desktop-fhd", "width": 1920, "height": 1080 },
+    { "name": "tv-4k", "width": 3840, "height": 2160 }
+  ],
+  "command": "npm run as-user --",
+  "testFolder": "e2e",
+  "runFolder": "e2e/tmp",
+  "helpers": {
+    "viewport": "useViewport",
+    "shot": "shot",
+    "failRequest": "failRequest"
+  },
+  "owner": "EliaFerraro",
+  "postCheck": "node .claude/skills/use-as-user/check-post.js",
+  "notes": [
+    "The app has one theme, dark.",
+    "\"No band\" first: the test account can never leave its last band, and no band can be deleted. Cases that need the account in no band (BandHome's create and join state) run before anything that creates a band, in a spec whose name sorts first (a-no-band.spec.ts); specs run in name order. If the account is already in a band (expectBandHome returns \"in a band\"), skip them: \"skipped: the account is in a band\".",
+    "Create at most 3 new bands per run, named with uniqueName('band').",
+    "Specs import only from ../../fixtures.",
+    "Screens made odd by leftover test data (many agent-… bands) are a note, not a bug.",
+    "A screen that can't render on the web build is a note, not a bug."
+  ]
+}

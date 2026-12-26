@@ -14,7 +14,7 @@ scripts/as-user.js        pre-flight checks, owns the port and start time, runs 
    ├─ e2e/global-setup.ts     signs in once, saves the session, logs the band count
    └─ e2e/*.spec.ts           your spec
       └─ e2e/fixtures.ts      test, expect, useViewport, expectBandHome
-         e2e/viewports.ts     viewports.json, validated
+         e2e/viewports.ts     the viewports of .claude/use-as-user.json, validated
          e2e/names.ts         uniqueName('band') → agent-20261129T111923042-band
          e2e/paths.ts         port, URLs, budgets, where output goes
 ```

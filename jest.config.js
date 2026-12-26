@@ -12,6 +12,7 @@ module.exports = {
     '/e2e/tmp/',
     '/e2e/.*\\.spec\\.ts$',
     // The kit's tests are written for `node --test`: scripts/test-kit.js runs them.
-    ...kitTests().map((file) => `<rootDir>/${escape(file)}$`),
+    // No <rootDir>: it isn't escaped on Windows, and would miss a worktree inside the checkout.
+    ...kitTests().map((file) => `/${escape(file)}$`),
   ],
 };

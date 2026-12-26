@@ -36,7 +36,7 @@ Agents find `Ready` work and set Stage over REST with `gh api`, with the command
 
 **Rules:**
 
-1. An issue that isn't `Ready` is not started by an agent, however obvious it looks.
+1. An issue that isn't `Ready` is not started by an agent, however obvious it looks, unless Elia names it in the session.
 2. An agent that stops for any reason other than "done" sets `Asking` and says why in a comment.
 3. Elia answers in a comment and sets `Ready` again.
 

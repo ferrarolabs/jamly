@@ -14,7 +14,11 @@
       "Bash(npx tsc --noEmit *)",
       "Bash(npx prettier *)"
     ],
-    "ask": ["Edit(./.github/workflows/**)", "Edit(./supabase/config.toml)", "Edit(./eas.json)"],
+    "ask": [
+      "Edit(./.github/workflows/**)",
+      "Edit(./supabase/config.toml)",
+      "Edit(./eas.json)"
+    ],
     "deny": [
       "Read(.env)",
       "Read(.env.*)",
@@ -52,6 +56,8 @@
       "Bash(git push */main *)",
       "Bash(git push *+main)",
       "Bash(git push *+main *)",
+      "Bash(rm -rf *)",
+      "mcp__Claude_Docs",
       "Bash(npx supabase db push *)",
       "Bash(npx supabase db reset *)",
       "Bash(npx supabase config push *)",
@@ -62,8 +68,7 @@
       "Bash(supabase link *)",
       "Bash(eas build *)",
       "Bash(eas submit *)",
-      "Bash(npx eas *)",
-      "Bash(rm -rf *)"
+      "Bash(npx eas *)"
     ]
   },
   "hooks": {

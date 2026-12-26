@@ -1,0 +1,44 @@
+{
+  "kit": "f9a53098670051f253b282a72a1173af8b7e948d",
+  "files": [
+    ".claude/agents/cold-reader.md",
+    ".claude/agents/refuter-code-quality.md",
+    ".claude/agents/refuter-performance.md",
+    ".claude/agents/refuter-scalability-cost.md",
+    ".claude/agents/refuter-security.md",
+    ".claude/agents/refuter-tests.md",
+    ".claude/agents/refuter-user-design.md",
+    ".claude/agents/use-as-user-pass.md",
+    ".claude/kit-rules.md",
+    ".claude/settings.json",
+    ".claude/skills/use-as-user/SKILL.md",
+    ".claude/skills/use-as-user/declared.js",
+    ".claude/skills/use-as-user/declared.test.js",
+    ".claude/skills/use-as-user/pass-agent.md",
+    ".claude/skills/writing-issues/SKILL.md",
+    ".claude/skills/writing-issues/reference.md",
+    ".claude/skills/writing-issues/templates/bug.md",
+    ".claude/skills/writing-issues/templates/decision.md",
+    ".claude/skills/writing-issues/templates/epic.md",
+    ".claude/skills/writing-issues/templates/feature.md",
+    ".claude/skills/writing-issues/templates/task.md",
+    ".github/workflows/kit-review-level.yml",
+    "scripts/probe/README.md",
+    "scripts/probe/probe-deny-rules.js",
+    "scripts/probe/probe-deny-rules.test.js",
+    "scripts/probe/push-to-protected-branches.json",
+    "scripts/review-level/check.js",
+    "scripts/review-level/check.test.js",
+    "scripts/review-level/gh.js",
+    "scripts/review-level/lib.js",
+    "scripts/review-level/lib.test.js",
+    "scripts/review-level/review-level.test.js",
+    "scripts/review-level/set.js",
+    "scripts/review-level/set.test.js"
+  ],
+  "settings": {
+    "permissions.deny": [
+      "mcp__Claude_Docs"
+    ]
+  }
+}

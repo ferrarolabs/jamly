@@ -1,3 +1,5 @@
+@.claude/kit-rules.md
+
 # Jamly — project context
 
 Jamly is a mobile app (iOS, Android, tablet; web later) for musicians and bands.

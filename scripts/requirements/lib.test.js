@@ -178,6 +178,34 @@ describe('R4: what the PR is checked against', () => {
     ).toBe('failure');
   });
 
+  describe("the kit sync's PR", () => {
+    const sync = (extra = {}) =>
+      target({
+        user: { login: 'ferrarolabs-agent[bot]', type: 'Bot' },
+        head: { ref: 'kit-sync', repo: { full_name: 'ferrarolabs/jamly' } },
+        base: { ref: 'dev', repo: { full_name: 'ferrarolabs/jamly' } },
+        body: '',
+        ...extra,
+      }).verdict;
+
+    it('is neutral', () => {
+      expect(sync()).toMatchObject({ conclusion: 'neutral', title: 'skipped · kit sync' });
+    });
+
+    it.each([
+      ['another bot', { user: { login: 'other[bot]', type: 'Bot' } }],
+      ['a user with that login', { user: { login: 'ferrarolabs-agent[bot]', type: 'User' } }],
+      [
+        'another branch',
+        { head: { ref: 'kit-sync-2', repo: { full_name: 'ferrarolabs/jamly' } } },
+      ],
+      ['a fork', { head: { ref: 'kit-sync', repo: { full_name: 'someone/jamly' } } }],
+      ['a deleted fork', { head: { ref: 'kit-sync', repo: null } }],
+    ])('from %s is checked like any other', (_name, extra) => {
+      expect(sync(extra).conclusion).toBe('failure');
+    });
+  });
+
   it('fails a closed issue, and a number that is a pull request', () => {
     const closed = lib.verdict({
       pr: pr([]),

@@ -1,0 +1,14 @@
+# The red list (agent-kit ADR 0033): a PR that touches any of these paths needs Elia's code review.
+# One glob per line. `**` is any depth, zero directories included; `*` stays inside one name.
+# This file is itself under .github/**, so a PR that edits it is red too.
+.claude/**
+.github/**
+scripts/**
+**/CLAUDE.md
+
+# jamly's own: the database and its access rules, sign-in, store builds, dependencies, what the tests skip.
+supabase/**
+src/features/auth/**
+eas.json
+package.json
+jest.config.js

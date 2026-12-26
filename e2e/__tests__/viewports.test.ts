@@ -56,7 +56,7 @@ describe('viewport', () => {
   });
 });
 
-describe('e2e/viewports.json', () => {
+describe('.claude/use-as-user.json', () => {
   it('declares the six viewports, with the phone as primary', () => {
     expect(viewportFile.primary).toBe('phone');
     expect(viewportFile.viewports).toEqual([

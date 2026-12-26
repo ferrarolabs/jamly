@@ -191,6 +191,18 @@ const fail = (reason, action) => ({
   summary: `The check failed: ${reason}.\n\n${action}`,
 });
 
+// The PR agent-kit's sync keeps open here (agent-kit ADR 0039). A branch name is anyone's to pick, so all
+// four facts must hold: the App's login, a real Bot, the sync's branch, and this repo rather than a fork.
+function isKitSync(pr) {
+  return (
+    pr.user?.login === 'ferrarolabs-agent[bot]' &&
+    pr.user.type === 'Bot' &&
+    pr.head?.ref === 'kit-sync' &&
+    Boolean(pr.head.repo?.full_name) &&
+    pr.head.repo.full_name === pr.base?.repo?.full_name
+  );
+}
+
 // What a PR is checked against, before any API call: a neutral skip, an error, or one issue number.
 function prTarget(pr, repo) {
   const login = pr.user && pr.user.login;
@@ -200,6 +212,15 @@ function prTarget(pr, repo) {
         conclusion: 'neutral',
         title: 'skipped · dependabot',
         summary: 'Dependency updates have no issue.',
+      },
+    };
+  }
+  if (isKitSync(pr)) {
+    return {
+      verdict: {
+        conclusion: 'neutral',
+        title: 'skipped · kit sync',
+        summary: "The kit's files are checked in agent-kit; its sync PR has no jamly issue.",
       },
     };
   }

@@ -1,8 +1,8 @@
-import data from './viewports.json';
+import data from '../.claude/use-as-user.json';
 
 /**
  * The screen sizes a user pass can look at, in CSS pixels at device scale
- * factor 1. `viewports.json` is the one source: the Playwright config reads the
+ * factor 1. `.claude/use-as-user.json` is the one source: the Playwright config reads the
  * primary from here, and specs switch with `useViewport` (fixtures.ts).
  */
 export type Viewport = { name: string; width: number; height: number };

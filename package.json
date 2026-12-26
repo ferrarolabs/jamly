@@ -11,9 +11,10 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit && tsc --noEmit -p e2e",
     "lint": "eslint .",
-    "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
-    "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md}\"",
+    "format": "node scripts/format.js --write",
+    "format:check": "node scripts/format.js --check",
     "test": "jest --passWithNoTests",
+    "posttest": "node scripts/test-kit.js",
     "as-user": "node scripts/as-user.js"
   },
   "dependencies": {
@@ -51,16 +52,5 @@
     "jest-expo": "~57.0.5",
     "prettier": "^3.9.6",
     "typescript": "~6.0.3"
-  },
-  "jest": {
-    "preset": "jest-expo",
-    "transformIgnorePatterns": [
-      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg)"
-    ],
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      "/e2e/tmp/",
-      "/e2e/.*\\.spec\\.ts$"
-    ]
   }
 }

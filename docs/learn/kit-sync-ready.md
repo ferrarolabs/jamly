@@ -13,6 +13,7 @@ agent-kit keeps its agents, skills, checks and rules equal in every repo through
 └─ scripts/kit-files.js    the only reader: a list of paths, or an error
    ├─ scripts/format.js    prettier on everything but those paths (npm run format, format:check)
    ├─ jest.config.js       jest skips the kit's *.test.js
+   ├─ eslint.config.js     the linter skips them all (added with issue 70)
    └─ scripts/test-kit.js  runs them with node --test (npm's posttest)
 ```
 
@@ -53,6 +54,8 @@ The `Requirements` check lets the bot's PR through without an issue. Any fork ca
 
 - Without this PR: prettier rejected 31 of the kit's files and jest failed 6 of its test files.
 - With it, and the kit applied to a copy: everything passes, and jest runs the same jamly suites as before.
+
+- The first version forgot the linter. It passed by luck: no kit file broke a rule yet. On 2026-12-30 one did, and every sync PR was red until [issue 70](https://github.com/ferrarolabs/jamly/issues/70). When a rule is "our tools leave these files alone", list the tools and test each one, not only those that fail today.
 
 ## Where to look
 

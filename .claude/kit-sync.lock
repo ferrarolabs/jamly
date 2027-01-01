@@ -1,5 +1,5 @@
 {
-  "kit": "a124bc628af8795045b88adf55bd022528a1997a",
+  "kit": "3c1bb5bc5bef51258348a7225ebc215e284ef596",
   "files": [
     ".claude/agents/cold-reader.md",
     ".claude/agents/refuter-code-quality.md",

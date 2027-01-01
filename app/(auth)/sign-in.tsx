@@ -22,9 +22,6 @@ export default function SignInScreen() {
           <Text tone="secondary" style={styles.subtitle}>
             Sign in to get to your band.
           </Text>
-          <Text tone="secondary" style={styles.subtitle}>
-            Soundcheck: one, two, one, two.
-          </Text>
 
           <View style={styles.form}>
             <SignInForm />

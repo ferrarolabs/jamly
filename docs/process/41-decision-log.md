@@ -166,6 +166,15 @@ than the outcome, and because the reversal itself was the decision.
 
 ---
 
+## 2027-01-02 — The personal instrument list, and what is left of A1–A3
+
+| #   | Decision                                                                                                                                               | Why                                                                                                                                                                                                                                  | See                                                                                                                                                                                                                   |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D71 | **The personal instrument list comes later, and its model is not chosen now.** `F301` stays in v0.4 as planned; the per-band list (D51) doesn't change | Elia wants to rethink the app's concept and how development is structured first, and doesn't want to plan it waterfall. Nothing in v0.1 needs the list. The models already compared are in the issue, to start from when it is built | [Decide: a personal instrument list, next to the per-band one](https://github.com/ferrarolabs/jamly/issues/18)                                                                                                        |
+| D72 | **Story A2 is done; A1 and A3 are not**                                                                                                                | Elia's answer, after the code was checked against the stories. A1: the app never asks for the name. A3: the invite is lost at sign-in, the link is `jamly://` and not a web address, and "the band's next event" needs Epic C        | [Ask for the name](https://github.com/ferrarolabs/jamly/issues/83), [the invite survives sign-in](https://github.com/ferrarolabs/jamly/issues/82), [web invite links](https://github.com/ferrarolabs/jamly/issues/84) |
+
+---
+
 ## Open decisions
 
 Deliberately not yet decided. Recorded so they aren't forgotten — and so nobody assumes they were settled.

@@ -1,3 +1,4 @@
+export { joinFailureWords } from './bandToasts';
 export { CreateBandForm } from './components/CreateBandForm';
 export { InviteCard } from './components/InviteCard';
 export { JoinByCodeForm } from './components/JoinByCodeForm';

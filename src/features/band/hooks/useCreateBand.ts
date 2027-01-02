@@ -2,9 +2,8 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useState } from 'react';
 
 import { useAuthUser } from '@/features/auth';
-import type { Band } from '@/types/domain';
 import { createBand } from '../api/band.repo';
-import type { BandFailure } from '../types';
+import type { CreateBandResult } from '../types';
 import { myBandsKey } from './useMyBands';
 
 /**
@@ -18,30 +17,29 @@ export function useCreateBand() {
   const user = useAuthUser();
   const queryClient = useQueryClient();
   const [isSubmitting, setSubmitting] = useState(false);
-  const [failure, setFailure] = useState<BandFailure | null>(null);
 
   const submit = useCallback(
-    async (name: string): Promise<Band | null> => {
+    async (name: string): Promise<CreateBandResult> => {
       setSubmitting(true);
-      setFailure(null);
 
       const result = await createBand(name);
 
-      setSubmitting(false);
-
       if (!result.ok) {
-        setFailure(result.failure);
-        return null;
+        setSubmitting(false);
+        return result;
       }
 
       if (user) {
         await queryClient.invalidateQueries({ queryKey: myBandsKey(user.id) });
       }
 
-      return result.band;
+      // Only now: a button that works again before the toast shows invites a
+      // second tap, and a second band.
+      setSubmitting(false);
+      return result;
     },
     [queryClient, user],
   );
 
-  return { submit, isSubmitting, failure };
+  return { submit, isSubmitting };
 }

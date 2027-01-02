@@ -45,12 +45,18 @@ export const typography = {
  */
 export const touchTarget = 48;
 
+/** Widest a floating piece may grow: past this, a line of text is hard to follow. */
+export const maxWidth = {
+  toast: 560,
+} as const;
+
 export const theme = {
   colors,
   spacing,
   radius,
   typography,
   touchTarget,
+  maxWidth,
 } as const;
 
 export { colors };

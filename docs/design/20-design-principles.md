@@ -77,14 +77,15 @@ Jamly speaks like a bandmate who happens to be organized, not like software.
 
 ## Interaction rules
 
-| Rule                                                | Why                                                                                                                        |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **≤ 3 taps to anything needed live**                | On stage, navigation is a failure                                                                                          |
-| **Never trap a user in a synced view**              | Detaching from live sync is one obvious tap ([story E2](../product/11-mvp-scope.md))                                       |
-| **Destructive actions are undoable, not confirmed** | Confirmation dialogs are noise; undo is respect. Soft-delete everything ([R9](../business/06-risks-and-open-questions.md)) |
-| **Optimistic UI**                                   | The action happens immediately; sync catches up. Never a spinner where a result could be shown                             |
-| **One primary action per screen**                   | If everything is important, nothing is                                                                                     |
-| **The most frequent action is under the thumb**     | Phones are held one-handed while carrying gear                                                                             |
+| Rule                                                | Why                                                                                                                                                                                                                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **≤ 3 taps to anything needed live**                | On stage, navigation is a failure                                                                                                                                                                                                                                                                 |
+| **Never trap a user in a synced view**              | Detaching from live sync is one obvious tap ([story E2](../product/11-mvp-scope.md))                                                                                                                                                                                                              |
+| **Destructive actions are undoable, not confirmed** | Confirmation dialogs are noise; undo is respect. Soft-delete everything ([R9](../business/06-risks-and-open-questions.md))                                                                                                                                                                        |
+| **Optimistic UI**                                   | The action happens immediately; sync catches up. Never a spinner where a result could be shown                                                                                                                                                                                                    |
+| **A toast answers, the form corrects**              | What the app can check before sending is said next to the field. The server's answer, good or bad, is a toast: what happened and, for an error, what to do. A rule of thumb: an exception is fine with a reason, such as sign-in, whose errors stay in the form. Performance mode never shows one |
+| **One primary action per screen**                   | If everything is important, nothing is                                                                                                                                                                                                                                                            |
+| **The most frequent action is under the thumb**     | Phones are held one-handed while carrying gear                                                                                                                                                                                                                                                    |
 
 ---
 

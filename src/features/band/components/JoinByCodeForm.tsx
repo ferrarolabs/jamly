@@ -1,21 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Field, Text } from '@/components';
+import { Button, Field, useToast } from '@/components';
 import { spacing } from '@/theme';
+import { joinToast } from '../bandToasts';
 import { useJoinBand } from '../hooks/useJoinBand';
-import type { JoinResult } from '../types';
-
-/** Every way this can fail, said in words rather than in a status. */
-function problemWith(result: Extract<JoinResult, { ok: false }>): string {
-  if (result.outcome === 'expired') {
-    return 'That link has expired — ask your band leader for a new one.';
-  }
-  if (result.outcome === 'invalid') {
-    return "That code doesn't match any band. Check it and try again.";
-  }
-  return result.failure.message;
-}
 
 /**
  * The way in when the link itself did not work.
@@ -29,9 +18,15 @@ function problemWith(result: Extract<JoinResult, { ok: false }>): string {
 export function JoinByCodeForm({ onJoined }: { onJoined?: () => void }) {
   const [code, setCode] = useState('');
   const { submit, isSubmitting, result } = useJoinBand();
+  const toast = useToast();
+  const isMalformed = result?.ok === false && result.outcome === 'malformed';
 
   const send = async () => {
     const outcome = await submit(code);
+    // A typo is shown at the field. A toast is for the database's answer.
+    if (!outcome.ok && outcome.outcome === 'malformed') return;
+
+    toast.show(joinToast(outcome));
     if (outcome.ok) onJoined?.();
   };
 
@@ -41,18 +36,17 @@ export function JoinByCodeForm({ onJoined }: { onJoined?: () => void }) {
         label="Invite code"
         value={code}
         onChangeText={setCode}
+        error={
+          isMalformed
+            ? "That doesn't look like an invite code. Paste the whole link or the code."
+            : undefined
+        }
         placeholder="Paste the link or the code"
         autoCapitalize="none"
         returnKeyType="go"
         onSubmitEditing={() => void send()}
         editable={!isSubmitting}
       />
-
-      {result && !result.ok ? (
-        <Text tone="danger" accessibilityLiveRegion="polite">
-          {problemWith(result)}
-        </Text>
-      ) : null}
 
       <Button
         label={isSubmitting ? 'Joining…' : 'Join a band'}

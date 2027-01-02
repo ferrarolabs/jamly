@@ -51,5 +51,8 @@ describe('parseInviteCode', () => {
     expect(parseInviteCode('not a code')).toBeNull();
     expect(parseInviteCode('https://jamly.app/join/')).toBeNull();
     expect(parseInviteCode('ab')).toBeNull();
+    expect(parseInviteCode('??')).toBeNull();
+    // Not valid percent-encoding: decoding it throws.
+    expect(parseInviteCode('100%')).toBeNull();
   });
 });

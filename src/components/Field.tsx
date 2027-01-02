@@ -62,7 +62,7 @@ export function Field({ label, error, secret = false, inputRef, style, ...rest }
       </View>
 
       {error ? (
-        <Text variant="caption" tone="danger">
+        <Text variant="caption" tone="danger" accessibilityLiveRegion="polite">
           {error}
         </Text>
       ) : null}

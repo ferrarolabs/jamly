@@ -1,13 +1,8 @@
 {
-  "kit": "3c1bb5bc5bef51258348a7225ebc215e284ef596",
+  "kit": "e4e18782191f0b80cee7a8d173a42f43b9c2d277",
   "files": [
     ".claude/agents/cold-reader.md",
-    ".claude/agents/refuter-code-quality.md",
-    ".claude/agents/refuter-performance.md",
-    ".claude/agents/refuter-scalability-cost.md",
-    ".claude/agents/refuter-security.md",
-    ".claude/agents/refuter-tests.md",
-    ".claude/agents/refuter-user-design.md",
+    ".claude/agents/refuter.md",
     ".claude/agents/use-as-user-pass.md",
     ".claude/kit-rules.md",
     ".claude/settings.json",

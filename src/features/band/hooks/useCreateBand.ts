@@ -24,14 +24,18 @@ export function useCreateBand() {
 
       const result = await createBand(name);
 
-      setSubmitting(false);
-
-      if (!result.ok) return result;
+      if (!result.ok) {
+        setSubmitting(false);
+        return result;
+      }
 
       if (user) {
         await queryClient.invalidateQueries({ queryKey: myBandsKey(user.id) });
       }
 
+      // Only now: a button that works again before the toast shows invites a
+      // second tap, and a second band.
+      setSubmitting(false);
       return result;
     },
     [queryClient, user],

@@ -4,7 +4,7 @@
  */
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen, userEvent } from '@testing-library/react-native';
+import { act, render, screen, userEvent } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 
 import JoinScreen from '../../../../../app/join/[code]';
@@ -149,6 +149,24 @@ describe('creating a band', () => {
     expect(screen.getAllByText(/Can't reach Jamly/)).toHaveLength(1);
     expect(screen.getByDisplayValue('The Midnight Hours')).toBeTruthy();
     expect(onCreated).not.toHaveBeenCalled();
+  });
+
+  it('offers no second "Create band" before the toast shows', async () => {
+    mockRepo.createBand.mockResolvedValue({ ok: true, band });
+    let finishRefetch = () => {};
+    const refetch = jest
+      .spyOn(QueryClient.prototype, 'invalidateQueries')
+      .mockReturnValue(new Promise((done) => (finishRefetch = done)));
+    const { user, press } = await open(<CreateBandForm onCreated={jest.fn()} />);
+    await user.type(screen.getByLabelText('Band name'), 'The Midnight Hours');
+    await press('Create band');
+
+    expect(screen.queryByText('Band created')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Creating…' })).toBeDisabled();
+
+    await act(async () => finishRefetch());
+    expect(screen.getByText('Band created')).toBeTruthy();
+    refetch.mockRestore();
   });
 
   it('R20: "go" on a name of only spaces does nothing', async () => {

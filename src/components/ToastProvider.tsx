@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -38,16 +39,24 @@ function spoken(content: ToastContent): string {
  */
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<{ id: number; content: ToastContent } | null>(null);
+  // Never reused, even after a toast has closed: the id is also the key.
+  const lastId = useRef(0);
   const insets = useSafeAreaInsets();
   const isAppActive = useIsAppActive();
   const isScreenReaderOn = useIsScreenReaderOn();
 
   const show = useCallback((content: ToastContent) => {
-    setCurrent((was) => ({ id: (was?.id ?? 0) + 1, content }));
+    lastId.current += 1;
+    setCurrent({ id: lastId.current, content });
     // iOS has no live regions.
     if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(spoken(content));
   }, []);
-  const close = useCallback(() => setCurrent(null), []);
+  // Closes only the toast that asked. Its time can end at the very moment a new
+  // one takes its place, and that one has to stay.
+  const close = useCallback(
+    (id: number) => setCurrent((now) => (now?.id === id ? null : now)),
+    [],
+  );
   const api = useMemo(() => ({ show }), [show]);
 
   return (
@@ -58,6 +67,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {current ? (
           <Toast
             key={current.id}
+            id={current.id}
             content={current.content}
             isAppActive={isAppActive}
             isScreenReaderOn={isScreenReaderOn}

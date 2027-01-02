@@ -32,12 +32,13 @@ const DURATION_MS: Record<ToastContent['kind'], number> = {
 const ICONS: Record<ToastContent['kind'], string> = { success: '✓', error: '!' };
 
 type ToastProps = {
+  id: number;
   content: ToastContent;
   /** Someone is looking: time away from the app doesn't count. */
   isAppActive: boolean;
   isScreenReaderOn: boolean;
-  /** The time is over, or the x was pressed. */
-  onClose: () => void;
+  /** The time is over, or the x was pressed. Must not change between renders. */
+  onClose: (id: number) => void;
 };
 
 /**
@@ -51,7 +52,7 @@ type ToastProps = {
  * separate start and stop calls would undo each other when two of them happen
  * together, such as a hold cut short by leaving the app.
  */
-export function Toast({ content, isAppActive, isScreenReaderOn, onClose }: ToastProps) {
+export function Toast({ id, content, isAppActive, isScreenReaderOn, onClose }: ToastProps) {
   const [isHeld, setHeld] = useState(false);
   const duration = DURATION_MS[content.kind];
   const remainingMs = useRef(duration);
@@ -68,7 +69,7 @@ export function Toast({ content, isAppActive, isScreenReaderOn, onClose }: Toast
     const startedAt = Date.now();
     // The timer alone closes the toast. The line only shows what the timer has
     // left, and is drawn again from it at every start and stop.
-    const timer = setTimeout(onClose, remainingMs.current);
+    const timer = setTimeout(() => onClose(id), remainingMs.current);
     lineLeft.value = remainingMs.current / duration;
     lineLeft.value = withTiming(0, {
       duration: remainingMs.current,
@@ -84,7 +85,7 @@ export function Toast({ content, isAppActive, isScreenReaderOn, onClose }: Toast
       cancelAnimation(lineLeft);
       lineLeft.value = remainingMs.current / duration;
     };
-  }, [duration, isRunning, lineLeft, onClose]);
+  }, [duration, id, isRunning, lineLeft, onClose]);
 
   const lineStyle = useAnimatedStyle(() => ({ width: `${lineLeft.value * 100}%` }));
   const tone = content.kind === 'success' ? 'success' : 'danger';
@@ -133,7 +134,7 @@ export function Toast({ content, isAppActive, isScreenReaderOn, onClose }: Toast
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Dismiss"
-          onPress={onClose}
+          onPress={() => onClose(id)}
           style={({ pressed }) => [styles.close, pressed && styles.pressed]}
         >
           <Text variant="heading" tone="secondary" aria-hidden>

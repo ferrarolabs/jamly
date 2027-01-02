@@ -18,14 +18,18 @@ export function useRotateInvite() {
 
       const result = await rotateInviteCode(bandId);
 
-      setSubmitting(false);
-
-      if (!result.ok) return result;
+      if (!result.ok) {
+        setSubmitting(false);
+        return result;
+      }
 
       if (user) {
         await queryClient.invalidateQueries({ queryKey: myBandsKey(user.id) });
       }
 
+      // Only now: a button that works again before the toast shows invites a
+      // second tap, and a second reset.
+      setSubmitting(false);
       return result;
     },
     [queryClient, user],

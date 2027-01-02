@@ -159,6 +159,24 @@ describe('Toast', () => {
     expect(isShown(other)).toBe(false);
   });
 
+  it('R9: a toast shown at the moment the old one ends stays, and leaves', async () => {
+    await open(success);
+
+    // Both orders, each inside one render.
+    await act(async () => {
+      show(other);
+      jest.advanceTimersByTime(4_000);
+    });
+    expect(isShown(other)).toBe(true);
+    await act(async () => {
+      jest.advanceTimersByTime(4_000);
+      show(success);
+    });
+    expect(isShown(success)).toBe(true);
+    await wait(4_000);
+    expect(isShown(success)).toBe(false);
+  });
+
   it('R16: a toast that replaces a held one starts running', async () => {
     await open(success);
 

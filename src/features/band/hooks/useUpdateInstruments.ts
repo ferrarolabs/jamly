@@ -27,9 +27,10 @@ export function useUpdateInstruments(bandId: string) {
 
       const result = await updateMyInstruments(bandId, user.id, instruments);
 
-      setSubmitting(false);
-
-      if (!result.ok) return result;
+      if (!result.ok) {
+        setSubmitting(false);
+        return result;
+      }
 
       queryClient.setQueryData<RosterMember[]>(bandRosterKey(bandId), (roster) =>
         roster?.map((member) =>
@@ -38,6 +39,9 @@ export function useUpdateInstruments(bandId: string) {
       );
       await queryClient.invalidateQueries({ queryKey: bandRosterKey(bandId) });
 
+      // Only now: a button that works again before the toast shows invites a
+      // second tap, and a second save.
+      setSubmitting(false);
       return result;
     },
     [bandId, queryClient, user],

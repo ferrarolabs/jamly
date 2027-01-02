@@ -43,6 +43,8 @@ Reanimated runs the line on the UI thread, so it stays smooth when JavaScript is
 
 `<Toast key={current.id} />` gets a new id for each message. React throws the old component away with its state, so the new toast can't inherit "held" or a half-empty line. No reset code to forget.
 
+The id is never used twice, and `close(id)` closes only the toast that asked. Otherwise an old toast whose time ends just as a new one arrives would take the new one with it.
+
 ### 4. State after an `await` is old state
 
 Before, the hooks kept the failure in React state. Right after `await submit()`, the component still holds the values from before the call:
@@ -74,6 +76,7 @@ Android and the web read out a **live region**: an element whose text changes. I
 
 - Pasting a text with a stray `%` in the invite code field crashed the check without a word: `decodeURIComponent` throws on it. It now gets the same answer as any text that can't be a code.
 - Jest has no native animation runtime. `__mocks__/` at the root hands every test the stand-ins that Reanimated and Worklets ship. They don't animate, so the line's movement was measured in the browser.
+- The saving buttons worked again before the confirmation showed, because the app was still fetching the new list. On a slow connection a second tap on "Create band" made a second band. The button now waits for the toast. Joining keeps the old order: joining twice does no harm.
 - On the web build, sliding off the toast counts when you let go. iOS and Android count it as you leave.
 
 ## Where to look

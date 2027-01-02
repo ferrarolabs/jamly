@@ -12,9 +12,12 @@ import { Roster } from '../Roster';
 const mockUpdate = {
   submit: jest.fn(),
   isSubmitting: false,
-  failure: null as ReturnType<typeof bandFailure> | null,
-  reset: jest.fn(),
 };
+
+jest.mock('@/components', () => ({
+  ...jest.requireActual('@/components'),
+  useToast: () => ({ show: jest.fn() }),
+}));
 
 jest.mock('../../hooks/useUpdateInstruments', () => ({
   useUpdateInstruments: () => mockUpdate,
@@ -39,7 +42,6 @@ const members: RosterMember[] = [
 
 beforeEach(() => {
   mockUpdate.submit.mockReset();
-  mockUpdate.failure = null;
 });
 
 describe('Roster', () => {
@@ -64,10 +66,7 @@ describe('Roster', () => {
 
   it('keeps the old list on the roster when saving fails', async () => {
     const user = userEvent.setup();
-    mockUpdate.submit.mockImplementation(async () => {
-      mockUpdate.failure = bandFailure('offline');
-      return false;
-    });
+    mockUpdate.submit.mockResolvedValue({ ok: false, failure: bandFailure('offline') });
 
     await render(<Roster bandId="b-1" members={members} myUserId="u-1" />);
 
@@ -84,7 +83,7 @@ describe('Roster', () => {
   it('tells the screen while I edit, so it can hide the other primary action', async () => {
     const user = userEvent.setup();
     const onEditingChange = jest.fn();
-    mockUpdate.submit.mockResolvedValue(true);
+    mockUpdate.submit.mockResolvedValue({ ok: true, instruments: ['drums', 'vox'] });
 
     await render(
       <Roster

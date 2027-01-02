@@ -24,9 +24,9 @@ export function useJoinBand() {
       const code = parseInviteCode(raw);
 
       if (!code) {
-        const invalid: JoinResult = { ok: false, outcome: 'invalid' };
-        setResult(invalid);
-        return invalid;
+        const malformed: JoinResult = { ok: false, outcome: 'malformed' };
+        setResult(malformed);
+        return malformed;
       }
 
       setSubmitting(true);

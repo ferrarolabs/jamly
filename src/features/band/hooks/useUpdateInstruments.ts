@@ -3,7 +3,8 @@ import { useCallback, useState } from 'react';
 
 import { useAuthUser } from '@/features/auth';
 import { updateMyInstruments } from '../api/band.repo';
-import type { BandFailure, RosterMember } from '../types';
+import { bandFailure } from '../api/bandErrors';
+import type { RosterMember, UpdateInstrumentsResult } from '../types';
 import { bandRosterKey } from './useBandRoster';
 
 /**
@@ -17,23 +18,18 @@ export function useUpdateInstruments(bandId: string) {
   const user = useAuthUser();
   const queryClient = useQueryClient();
   const [isSubmitting, setSubmitting] = useState(false);
-  const [failure, setFailure] = useState<BandFailure | null>(null);
 
   const submit = useCallback(
-    async (instruments: readonly string[]): Promise<boolean> => {
-      if (!user) return false;
+    async (instruments: readonly string[]): Promise<UpdateInstrumentsResult> => {
+      if (!user) return { ok: false, failure: bandFailure('notSignedIn') };
 
       setSubmitting(true);
-      setFailure(null);
 
       const result = await updateMyInstruments(bandId, user.id, instruments);
 
       setSubmitting(false);
 
-      if (!result.ok) {
-        setFailure(result.failure);
-        return false;
-      }
+      if (!result.ok) return result;
 
       queryClient.setQueryData<RosterMember[]>(bandRosterKey(bandId), (roster) =>
         roster?.map((member) =>
@@ -42,12 +38,10 @@ export function useUpdateInstruments(bandId: string) {
       );
       await queryClient.invalidateQueries({ queryKey: bandRosterKey(bandId) });
 
-      return true;
+      return result;
     },
     [bandId, queryClient, user],
   );
 
-  const reset = useCallback(() => setFailure(null), []);
-
-  return { submit, isSubmitting, failure, reset };
+  return { submit, isSubmitting };
 }

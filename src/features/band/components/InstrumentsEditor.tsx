@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { Button, Field, Text } from '@/components';
 import { spacing } from '@/theme';
 import { hasInstrument, INSTRUMENT_SUGGESTIONS, normaliseInstruments } from '../instruments';
-import type { BandFailure } from '../types';
 import { InstrumentChip } from './InstrumentChip';
 
 type InstrumentsEditorProps = {
@@ -14,7 +13,6 @@ type InstrumentsEditorProps = {
   onSave: (instruments: string[]) => Promise<boolean>;
   onCancel: () => void;
   isSaving: boolean;
-  failure: BandFailure | null;
 };
 
 /**
@@ -28,7 +26,6 @@ export function InstrumentsEditor({
   onSave,
   onCancel,
   isSaving,
-  failure,
 }: InstrumentsEditorProps) {
   const [draft, setDraft] = useState<string[]>(() => normaliseInstruments(initial));
   const [typed, setTyped] = useState('');
@@ -111,12 +108,6 @@ export function InstrumentsEditor({
           disabled={isSaving || !typed.trim()}
         />
       </View>
-
-      {failure ? (
-        <Text tone="danger" accessibilityLiveRegion="polite">
-          {failure.message}
-        </Text>
-      ) : null}
 
       <View style={styles.actions}>
         <Button

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button, Field, Text } from '@/components';
+import { Button, Field, Text, useToast } from '@/components';
 import { spacing } from '@/theme';
 import type { Band } from '@/types/domain';
+import { createBandToast } from '../bandToasts';
 import { useCreateBand } from '../hooks/useCreateBand';
 
 /**
@@ -15,11 +16,16 @@ import { useCreateBand } from '../hooks/useCreateBand';
  */
 export function CreateBandForm({ onCreated }: { onCreated: (band: Band) => void }) {
   const [name, setName] = useState('');
-  const { submit, isSubmitting, failure } = useCreateBand();
+  const { submit, isSubmitting } = useCreateBand();
+  const toast = useToast();
 
   const send = async () => {
-    const band = await submit(name);
-    if (band) onCreated(band);
+    // The keyboard's "go" gets here too, and it has no disabled state.
+    if (!name.trim()) return;
+
+    const result = await submit(name);
+    toast.show(createBandToast(result));
+    if (result.ok) onCreated(result.band);
   };
 
   return (
@@ -37,12 +43,6 @@ export function CreateBandForm({ onCreated }: { onCreated: (band: Band) => void 
         editable={!isSubmitting}
         maxLength={80}
       />
-
-      {failure ? (
-        <Text tone="danger" accessibilityLiveRegion="polite">
-          {failure.message}
-        </Text>
-      ) : null}
 
       <Button
         label={isSubmitting ? 'Creating…' : 'Create band'}

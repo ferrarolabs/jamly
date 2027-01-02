@@ -5,7 +5,6 @@
 
 import { render, screen, userEvent } from '@testing-library/react-native';
 
-import { bandFailure } from '../../api/bandErrors';
 import { InstrumentsEditor } from '../InstrumentsEditor';
 
 function setup(onSave = jest.fn().mockResolvedValue(true)) {
@@ -22,7 +21,6 @@ describe('InstrumentsEditor', () => {
         onSave={onSave}
         onCancel={onCancel}
         isSaving={false}
-        failure={null}
       />,
     );
 
@@ -43,7 +41,6 @@ describe('InstrumentsEditor', () => {
         onSave={onSave}
         onCancel={onCancel}
         isSaving={false}
-        failure={null}
       />,
     );
 
@@ -54,13 +51,7 @@ describe('InstrumentsEditor', () => {
   it('keeps text typed but not added when saving', async () => {
     const { onSave, onCancel, user } = setup();
     await render(
-      <InstrumentsEditor
-        initial={[]}
-        onSave={onSave}
-        onCancel={onCancel}
-        isSaving={false}
-        failure={null}
-      />,
+      <InstrumentsEditor initial={[]} onSave={onSave} onCancel={onCancel} isSaving={false} />,
     );
 
     await user.type(screen.getByLabelText('Something else'), ' harmonica ');
@@ -77,7 +68,6 @@ describe('InstrumentsEditor', () => {
         onSave={onSave}
         onCancel={onCancel}
         isSaving={false}
-        failure={null}
       />,
     );
 
@@ -87,35 +77,22 @@ describe('InstrumentsEditor', () => {
     expect(onSave).toHaveBeenCalledWith([]);
   });
 
-  it('on a failed save, shows the message and keeps the draft for another try', async () => {
+  it('keeps the draft for another try after a failed save', async () => {
     const onSave = jest.fn().mockResolvedValue(false);
     const { onCancel, user } = setup(onSave);
     const initial = ['vox'];
-
-    const { rerender } = await render(
+    await render(
       <InstrumentsEditor
         initial={initial}
         onSave={onSave}
         onCancel={onCancel}
         isSaving={false}
-        failure={null}
       />,
     );
 
     await user.press(screen.getByRole('button', { name: 'Add drums' }));
     await user.press(screen.getByRole('button', { name: 'Save' }));
 
-    await rerender(
-      <InstrumentsEditor
-        initial={initial}
-        onSave={onSave}
-        onCancel={onCancel}
-        isSaving={false}
-        failure={bandFailure('offline')}
-      />,
-    );
-
-    expect(screen.getByText("Can't reach Jamly — check your connection.")).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Remove drums' })).toBeTruthy();
     expect(initial).toEqual(['vox']);
   });

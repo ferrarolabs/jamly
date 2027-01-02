@@ -46,8 +46,10 @@ export type BandFailureReason =
 
 export type BandFailure = {
   reason: BandFailureReason;
-  /** Shown to the user. Musicians' language. */
-  message: string;
+  /** What happened. Shown to the user, in musicians' language. */
+  problem: string;
+  /** What they can do about it. Shown next to `problem`. */
+  solution: string;
 };
 
 export type CreateBandResult = { ok: true; band: Band } | { ok: false; failure: BandFailure };
@@ -59,7 +61,8 @@ export type UpdateInstrumentsResult =
   { ok: true; instruments: string[] } | { ok: false; failure: BandFailure };
 
 /**
- * What happened when a code was redeemed.
+ * What happened when a code was redeemed. `malformed` is text that can't be a
+ * code, so it was never sent; `invalid` is the database not knowing it.
  *
  * `alreadyMember` is a success, not an error: tapping the same link twice is
  * something people do, and the join budget has no room for a dead end that was
@@ -71,6 +74,7 @@ export type UpdateInstrumentsResult =
  */
 export type JoinResult =
   | { ok: true; outcome: 'joined' | 'alreadyMember'; bandId: Uuid; bandName: string }
+  | { ok: false; outcome: 'malformed' }
   | { ok: false; outcome: 'invalid' }
   | { ok: false; outcome: 'expired' }
   | { ok: false; outcome: 'failed'; failure: BandFailure };

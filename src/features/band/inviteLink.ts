@@ -44,6 +44,11 @@ export function parseInviteCode(raw: string): string | null {
   const withoutQuery = trimmed.split(/[?#]/)[0] ?? '';
   const lastSegment = withoutQuery.split('/').filter(Boolean).pop() ?? '';
 
-  const candidate = decodeURIComponent(lastSegment);
-  return CODE_PATTERN.test(candidate) ? candidate : null;
+  try {
+    const candidate = decodeURIComponent(lastSegment);
+    return CODE_PATTERN.test(candidate) ? candidate : null;
+  } catch {
+    // A stray "%" can't be decoded, so it can't be a code either.
+    return null;
+  }
 }

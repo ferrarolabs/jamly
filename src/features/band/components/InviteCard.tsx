@@ -1,9 +1,10 @@
 import { formatDistanceToNowStrict, isPast } from 'date-fns';
 import { Share, StyleSheet, View } from 'react-native';
 
-import { Button, Card, Text } from '@/components';
+import { Button, Card, Text, useToast } from '@/components';
 import { spacing } from '@/theme';
 import type { Band, MemberRole } from '@/types/domain';
+import { resetLinkToast } from '../bandToasts';
 import { useRotateInvite } from '../hooks/useRotateInvite';
 import { buildInviteMessage, buildInviteUrl } from '../inviteLink';
 
@@ -14,6 +15,7 @@ import { buildInviteMessage, buildInviteUrl } from '../inviteLink';
  */
 export function InviteCard({ band, role }: { band: Band; role: MemberRole }) {
   const rotate = useRotateInvite();
+  const toast = useToast();
   const url = buildInviteUrl(band.inviteCode);
 
   const expiresAt = new Date(band.inviteExpiresAt);
@@ -21,6 +23,10 @@ export function InviteCard({ band, role }: { band: Band; role: MemberRole }) {
   // "has it expired yet" — a card that flips to expired on a later render is
   // showing the truth, not a stale value.
   const hasExpired = isPast(expiresAt);
+
+  const reset = async () => {
+    toast.show(resetLinkToast(await rotate.submit(band.id)));
+  };
 
   const share = async () => {
     try {
@@ -64,7 +70,7 @@ export function InviteCard({ band, role }: { band: Band; role: MemberRole }) {
           <Button
             label={rotate.isSubmitting ? 'Resetting…' : 'Reset link'}
             variant="secondary"
-            onPress={() => void rotate.submit(band.id)}
+            onPress={() => void reset()}
             disabled={rotate.isSubmitting}
           />
           <Text variant="caption" tone="muted">
@@ -72,12 +78,6 @@ export function InviteCard({ band, role }: { band: Band; role: MemberRole }) {
             have.
           </Text>
         </>
-      ) : null}
-
-      {rotate.failure ? (
-        <Text tone="danger" accessibilityLiveRegion="polite">
-          {rotate.failure.message}
-        </Text>
       ) : null}
     </Card>
   );

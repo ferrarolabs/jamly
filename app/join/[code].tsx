@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { Button, Card, Screen, ScreenHeader, Text } from '@/components';
-import { useJoinBand } from '@/features/band';
+import { joinFailureWords, useJoinBand } from '@/features/band';
 import { colors, spacing } from '@/theme';
 
 /**
@@ -56,17 +56,16 @@ export default function JoinScreen() {
     );
   }
 
+  // No result here means a link with no code in it.
+  const { problem, solution } = joinFailureWords(result ?? { ok: false, outcome: 'malformed' });
+
   return (
     <Screen>
       <ScreenHeader title="That didn't work" />
 
       <Card>
         <Text tone="secondary">
-          {result && !result.ok && result.outcome === 'expired'
-            ? 'That link has expired. Ask your band leader to send a new one.'
-            : result && !result.ok && result.outcome === 'failed'
-              ? result.failure.message
-              : "That link doesn't match any band. Ask your band leader to send it again."}
+          {problem} {solution}
         </Text>
       </Card>
 

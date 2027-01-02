@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components';
+import { Button, useToast } from '@/components';
 import { spacing } from '@/theme';
+import { instrumentsToast } from '../bandToasts';
 import { useUpdateInstruments } from '../hooks/useUpdateInstruments';
 import type { RosterMember } from '../types';
 import { InstrumentsEditor } from './InstrumentsEditor';
@@ -28,21 +29,18 @@ export function MyRosterRow({
 }) {
   const [isEditing, setEditingState] = useState(false);
   const update = useUpdateInstruments(bandId);
+  const toast = useToast();
 
   const setEditing = (next: boolean) => {
     setEditingState(next);
     onEditingChange?.(next);
   };
 
-  const close = () => {
-    update.reset();
-    setEditing(false);
-  };
-
   const save = async (instruments: string[]) => {
-    const saved = await update.submit(instruments);
-    if (saved) setEditing(false);
-    return saved;
+    const result = await update.submit(instruments);
+    toast.show(instrumentsToast(result));
+    if (result.ok) setEditing(false);
+    return result.ok;
   };
 
   return (
@@ -58,9 +56,8 @@ export function MyRosterRow({
         <InstrumentsEditor
           initial={member.instruments}
           onSave={save}
-          onCancel={close}
+          onCancel={() => setEditing(false)}
           isSaving={update.isSubmitting}
-          failure={update.failure}
         />
       ) : null}
     </View>

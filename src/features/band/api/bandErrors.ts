@@ -8,18 +8,41 @@ import type { BandFailure } from '../types';
  * contract with the database, not incidental Postgres noise.
  */
 
-const messages: Record<BandFailure['reason'], string> = {
-  notSignedIn: 'Sign in again to do that.',
-  nameRequired: 'Give your band a name first.',
-  notAllowed: 'Only a band leader can do that.',
-  notInBand: "Couldn't save — you may no longer be in this band.",
-  offline: "Can't reach Jamly — check your connection.",
-  backendUnconfigured: 'This build has no backend configured yet.',
-  unknown: 'Something went wrong. Try again.',
+type Words = Pick<BandFailure, 'problem' | 'solution'>;
+
+const words: Record<BandFailure['reason'], Words> = {
+  notSignedIn: {
+    problem: 'Your sign-in has expired.',
+    solution: 'Sign out and sign in again. You may need to enter this again.',
+  },
+  nameRequired: {
+    problem: 'The band has no name.',
+    solution: 'Type a name, then create it.',
+  },
+  notAllowed: {
+    problem: 'Only a band leader can do that.',
+    solution: 'Ask your band leader to do it.',
+  },
+  notInBand: {
+    problem: 'You may no longer be in this band.',
+    solution: 'Ask your band leader for a new invite.',
+  },
+  offline: {
+    problem: "Can't reach Jamly.",
+    solution: 'Check your connection, then try again.',
+  },
+  backendUnconfigured: {
+    problem: "This build isn't connected to Jamly.",
+    solution: 'Install the latest build.',
+  },
+  unknown: {
+    problem: 'Something went wrong.',
+    solution: 'Wait a minute, then try again.',
+  },
 };
 
 export function bandFailure(reason: BandFailure['reason']): BandFailure {
-  return { reason, message: messages[reason] };
+  return { reason, ...words[reason] };
 }
 
 /**
